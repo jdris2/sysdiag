@@ -1,0 +1,53 @@
+{
+  "module": "analyze_media",
+  "timestamp": "2025-12-28T05:00:22Z",
+  "case_id": "sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85",
+  "risk_level": "LOW",
+  "findings": [],
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "by_confidence": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    }
+  },
+  "statistics": {
+    "by_type": {}
+  },
+  "additional_statistics": {
+    "tcc_permissions": {
+      "camera_grants": 0,
+      "microphone_grants": 0,
+      "photo_grants": 0,
+      "screen_recording_grants": 0,
+      "suspicious_media_access": []
+    },
+    "camera_access": {
+      "camera_activations": 0,
+      "background_activations": 0,
+      "processes_accessing_camera": []
+    },
+    "microphone_access": {
+      "microphone_activations": 0,
+      "background_activations": 0,
+      "processes_accessing_microphone": [],
+      "silent_activations": 0
+    },
+    "photo_access": {
+      "photo_accesses": 0,
+      "bulk_accesses": 0,
+      "processes_accessing_photos": []
+    },
+    "screen_recording": {
+      "screen_recording_events": 0,
+      "processes_recording_screen": []
+    }
+  }
+}

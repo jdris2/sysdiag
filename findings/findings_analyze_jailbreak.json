@@ -1,0 +1,464 @@
+{
+  "module": "analyze_jailbreak",
+  "timestamp": "2025-12-28T04:59:34Z",
+  "case_id": "sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85",
+  "risk_level": "CRITICAL",
+  "findings": [
+    {
+      "id": "JAILBREAK-003",
+      "type": "security",
+      "severity": "CRITICAL",
+      "confidence": "MEDIUM",
+      "title": "Root filesystem modifications detected (2061 events)",
+      "description": "System logs indicate root filesystem remounts or snapshot modifications, typically associated with jailbreaking.",
+      "evidence": {
+        "events": [
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "16b26f000 : reverting system volume to snapshot com.apple.os.update-4B34E27E360D742EFD4F18437908A2ACB3B67758A4B4B26F71DBDEC36025E388 succeeded. remounting...",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "16b26f000 : reverting system volume to snapshot com.apple.os.update-4B34E27E360D742EFD4F18437908A2ACB3B67758A4B4B26F71DBDEC36025E388 succeeded. remounting...",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]-pid:35--573378612ED8::0x7b81bc000)] Snapshot",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]-pid:35--573378612ED8::0x7b81bc000)] Snapshot finished Snapshot not required. (reason: Snapshot is not required.)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "Process runningboardd.34 Created SystemIsActive \"app<com.toyopagroup.picaboo(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)>34-35-23700:FBSceneSnapshotAction:sceneID:com.toyopagroup.picaboo-default\" age:00:00:00  id:51539645177 [System: SysAct]",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Destroy snapshot views (animated: NO, reason=setInSecureEnvironment)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Finish hiding snapshots (reason=setInSecureEnvironment)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] ensureAndEvaluateSnapshotView - reason: didMoveToWindow: LiveSnapshot effective presentation mode",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Destroy snapshot views requested but ignored because not necessary or already dismissing (animated: NO, reason=ensureSnapshotView - staticSnapshot, animatingSnapshotDismissal=NO, needsDismissal=NO)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] ensureAndEvaluateSnapshotView - reason: setEffectivePresentationMode - Live",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] ensureAndEvaluateSnapshotView - reason: didMoveToWindow: Live effective presentation mode",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b96a0700-Timeline[com.apple.weather::com.apple.weather.widget:com.apple.weather:systemSmall:1289529871828302290:164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9087800-Timeline[com.apple.Maps::com.apple.Maps.GeneralMapsWidget:com.apple.Maps:systemMedium::349.67/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b96a1c00-Timeline[com.apple.Batteries::com.apple.Batteries.BatteriesAvocadoWidgetExtension:BatteriesAvocadoWidget:systemSmall::164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b96a1c00-Timeline[com.apple.Batteries::com.apple.Batteries.BatteriesAvocadoWidgetExtension:BatteriesAvocadoWidget:systemSmall::164.33/164.33/27.94:(null)~(null)]] Create caar snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9084700-Timeline[com.apple.ScreenTimeWidgetApplication::com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension:com.apple.ScreenTimeWidgetApplication:systemLarge:7227504733474769685:349.67/365.00/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Transitioning from snapshot to live content.",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Destroy snapshot views (animated: YES, reason=transitionFromSnapshotToLiveContent)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] ensureAndEvaluateSnapshotView - reason: setEffectivePresentationMode - Static",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Destroy snapshot views (animated: NO, reason=ensureSnapshotView - staticSnapshot)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Finish hiding snapshots (reason=ensureSnapshotView - staticSnapshot)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b96a0700-Timeline[com.apple.weather::com.apple.weather.widget:com.apple.weather:systemSmall:1289529871828302290:164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9087800-Timeline[com.apple.Maps::com.apple.Maps.GeneralMapsWidget:com.apple.Maps:systemMedium::349.67/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b96a1c00-Timeline[com.apple.Batteries::com.apple.Batteries.BatteriesAvocadoWidgetExtension:BatteriesAvocadoWidget:systemSmall::164.33/164.33/27.94:(null)~(null)]] Create caar snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9084700-Timeline[com.apple.ScreenTimeWidgetApplication::com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension:com.apple.ScreenTimeWidgetApplication:systemLarge:7227504733474769685:349.67/365.00/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]-pid:35--642F0CF28EF0::0x7b9d75500)] Snapshot",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b96a1c00-Timeline[com.apple.Batteries::com.apple.Batteries.BatteriesAvocadoWidgetExtension:BatteriesAvocadoWidget:systemSmall::164.33/164.33/27.94:(null)~(null)]] Create caar snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]-pid:35--642F0CF28EF0::0x7b9d75500)] Snapshot finished Snapshot saved successfully",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Received actions: {(\n    <CHUISSnapshotTakenAction: 0x7b3781940; info: 0x0; responder: <_BSActionResponder: 0x7b42758f0; active: YES> clientInvalidated = NO;\nclientEncoded = NO;>\n)}",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9087800-Timeline[com.apple.Maps::com.apple.Maps.GeneralMapsWidget:com.apple.Maps:systemMedium::349.67/164.33/27.94:(null)~(null)]] Create image snapshot view.",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Destroy snapshot views (animated: NO, reason=setInSecureEnvironment)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Finish hiding snapshots (reason=setInSecureEnvironment)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "Attempting to rename power assertion 37728 for target app<com.toyopagroup.picaboo(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)> to app<com.toyopagroup.picaboo(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)>;34-111-24068:audiomxd(111).2025.12.27_20:24:16:2416.MediaExperience.3904.\"com.toyopagroup.picaboo\".\"sid:0x6f1eb, Snapchat(3904), 'prim'\".\"PlayAndRecord_WithBluetooth\".isPlayingProcessAssertion;34-140-24047:CSDVoIPProcessAssertion-com.toyopagroup.picaboo(VoIP);34-35-24076:FBSceneSnapshotAction:sceneID:com.toy",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "Process runningboardd.34 Created SystemIsActive \"app<com.facebook.Facebook((null))>34-35-24248:FBSceneSnapshotAction:sceneID:com.facebook.Facebook-default\" age:00:00:00  id:51539645329 [System: PrevIdle SysAct]",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "Attempting to rename power assertion 37781 for target app<com.toyopagroup.picaboo(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)> to app<com.toyopagroup.picaboo(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)>;34-111-24310:audiomxd(111).2025.12.27_20:37:40:3740.MediaExperience.3904.\"com.toyopagroup.picaboo\".\"sid:0x6f1eb, Snapchat(3904), 'prim'\".\"PlayAndRecord_WithBluetooth\".isPlayingProcessAssertion;34-140-24292:CSDVoIPProcessAssertion-com.toyopagroup.picaboo(VoIP);34-35-24350:FBSceneSnapshotAction:sceneID:com.toy",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "Process runningboardd.34 Created SystemIsActive \"app<net.whatsapp.WhatsApp(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)>34-35-24390:FBSceneSnapshotAction:sceneID:net.whatsapp.WhatsApp-default\" age:00:00:00  id:51539645356 [System: PrevIdle SysAct]",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "Process runningboardd.34 Created SystemIsActive \"app<com.toyopagroup.picaboo(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)>34-35-24422:FBSceneSnapshotAction:sceneID:com.toyopagroup.picaboo-default\" age:00:00:00  id:51539645358 [System: SysAct]",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "Attempting to rename power assertion 37806 for target app<com.toyopagroup.picaboo(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)> to app<com.toyopagroup.picaboo(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)>;34-35-24422:FBSceneSnapshotAction:sceneID:com.toyopagroup.picaboo-default;34-35-24424:FBProcess Graceful Termination: user initiated quit",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "Process runningboardd.34 Created SystemIsActive \"app<com.facebook.Facebook(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)>34-35-24469:FBSceneSnapshotAction:sceneID:com.facebook.Facebook-default\" age:00:00:00  id:51539645363 [System: PrevIdle SysAct]",
+            "indicator": "Filesystem snapshot modification"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Destroy snapshot views (animated: NO, reason=setInSecureEnvironment)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "[0x7b9d75500-Timeline[com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall:2474718758988609311:164.33/164.33/27.94:(null)~(null)]] Finish hiding snapshots (reason=setInSecureEnvironment)",
+            "indicator": "Root filesystem operation: snapshot"
+          },
+          {
+            "timestamp": null,
+            "process": "",
+            "subsystem": "",
+            "message": "Process runningboardd.34 Created SystemIsActive \"app<com.apple.mobilesafari(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)>34-35-24839:FBSceneSnapshotAction:sceneID:com.apple.mobilesafari-381A4756-9177-453C-9478-9A7F05591A11\" age:00:00:00  id:51539645401 [System: SysAct]",
+            "indicator": "Filesystem snapshot modification"
+          }
+        ],
+        "total_count": 2061
+      },
+      "indicators": [
+        "Root filesystem operation: mount",
+        "Root filesystem operation: snapshot",
+        "Filesystem snapshot modification"
+      ],
+      "timestamp": "2025-12-28T04:59:34.536100Z",
+      "source_files": [
+        "logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "JAILBREAK-005",
+      "type": "security",
+      "severity": "CRITICAL",
+      "confidence": "MEDIUM",
+      "title": "Kernel modifications detected (7 indicators)",
+      "description": "System shows evidence of kernel patches or extensions, indicating deep system-level compromise.",
+      "evidence": {
+        "indicators": [
+          {
+            "timestamp": null,
+            "subsystem": null,
+            "message": "RBSStateCaptureSet Segment 2\n<RBAssertion| identifier:34-35-15 target:[osservice<com.apple.SpringBoard>:35](UIRootWindow:0x7bae14000) explanation:\"creating 35<UIRootWindow:0x7bae14000> visibility\" active originator:[osservice<com.apple.SpringBoard>:35] transientState:<RBAssertionTransientState| policies:[\n\t\n\t]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00 runningReason:0 legRes:0 doms:(null) invOnConds:(null)> processState:<RBProcessState| role",
+            "reason": "Kernel modification detected"
+          },
+          {
+            "timestamp": null,
+            "subsystem": null,
+            "message": "RBSStateCaptureSet Segment 2\n<RBAssertion| identifier:34-35-15 target:[osservice<com.apple.SpringBoard>:35](UIRootWindow:0x7bae14000) explanation:\"creating 35<UIRootWindow:0x7bae14000> visibility\" active originator:[osservice<com.apple.SpringBoard>:35] transientState:<RBAssertionTransientState| policies:[\n\t\n\t]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00 runningReason:0 legRes:0 doms:(null) invOnConds:(null)> processState:<RBProcessState| role",
+            "reason": "Kernel modification detected"
+          },
+          {
+            "timestamp": null,
+            "subsystem": null,
+            "message": "RBSStateCaptureSet Segment 2\n<RBAssertion| identifier:34-35-15 target:[osservice<com.apple.SpringBoard>:35](UIRootWindow:0x7bae14000) explanation:\"creating 35<UIRootWindow:0x7bae14000> visibility\" active originator:[osservice<com.apple.SpringBoard>:35] transientState:<RBAssertionTransientState| policies:[\n\t\n\t]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00 runningReason:0 legRes:0 doms:(null) invOnConds:(null)> processState:<RBProcessState| role",
+            "reason": "Kernel modification detected"
+          },
+          {
+            "timestamp": null,
+            "subsystem": null,
+            "message": "RBSStateCaptureSet Segment 2\n<RBAssertion| identifier:34-35-15 target:[osservice<com.apple.SpringBoard>:35](UIRootWindow:0x7bae14000) explanation:\"creating 35<UIRootWindow:0x7bae14000> visibility\" active originator:[osservice<com.apple.SpringBoard>:35] transientState:<RBAssertionTransientState| policies:[\n\t\n\t]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00 runningReason:0 legRes:0 doms:(null) invOnConds:(null)> processState:<RBProcessState| role",
+            "reason": "Kernel modification detected"
+          },
+          {
+            "timestamp": null,
+            "subsystem": null,
+            "message": "RBSStateCaptureSet Segment 2\n<RBAssertion| identifier:34-35-15 target:[osservice<com.apple.SpringBoard>:35](UIRootWindow:0x7bae14000) explanation:\"creating 35<UIRootWindow:0x7bae14000> visibility\" active originator:[osservice<com.apple.SpringBoard>:35] transientState:<RBAssertionTransientState| policies:[\n\t\n\t]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00 runningReason:0 legRes:0 doms:(null) invOnConds:(null)> processState:<RBProcessState| role",
+            "reason": "Kernel modification detected"
+          },
+          {
+            "timestamp": null,
+            "subsystem": null,
+            "message": "RBSStateCaptureSet Segment 2\n<RBAssertion| identifier:34-35-15 target:[osservice<com.apple.SpringBoard>:35](UIRootWindow:0x7bae14000) explanation:\"creating 35<UIRootWindow:0x7bae14000> visibility\" active originator:[osservice<com.apple.SpringBoard>:35] transientState:<RBAssertionTransientState| policies:[\n\t\n\t]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00 runningReason:0 legRes:0 doms:(null) invOnConds:(null)> processState:<RBProcessState| role",
+            "reason": "Kernel modification detected"
+          },
+          {
+            "timestamp": null,
+            "subsystem": null,
+            "message": "RBSStateCaptureSet Segment 2\n<RBAssertion| identifier:34-35-15 target:[osservice<com.apple.SpringBoard>:35](UIRootWindow:0x7bae14000) explanation:\"creating 35<UIRootWindow:0x7bae14000> visibility\" active originator:[osservice<com.apple.SpringBoard>:35] transientState:<RBAssertionTransientState| policies:[\n\t\n\t]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00 runningReason:0 legRes:0 doms:(null) invOnConds:(null)> processState:<RBProcessState| role",
+            "reason": "Kernel modification detected"
+          }
+        ],
+        "total_count": 7
+      },
+      "indicators": [
+        "Kernel patch",
+        "Kernel extension",
+        "System hook"
+      ],
+      "timestamp": "2025-12-28T04:59:34.735298Z",
+      "source_files": [
+        "sys.jsonl",
+        "logarchive.jsonl"
+      ]
+    }
+  ],
+  "summary": {
+    "total_findings": 2,
+    "by_severity": {
+      "critical": 2,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "by_confidence": {
+      "high": 0,
+      "medium": 2,
+      "low": 0
+    }
+  },
+  "statistics": {
+    "by_type": {
+      "security": 2
+    }
+  }
+}

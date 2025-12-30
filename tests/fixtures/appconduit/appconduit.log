@@ -1,0 +1,3 @@
+2025-01-02 03:04:05.123 AppConduit[123]: connection opened bundle_id=com.example.app host=example.com port=443 protocol=tcp direction=outbound
+2025-01-02 03:05:06.234 AppConduit[123]: connection closed bundle_id=com.example.app host=example.com port=443 protocol=tcp direction=outbound
+MALFORMED LINE WITHOUT TIMESTAMP

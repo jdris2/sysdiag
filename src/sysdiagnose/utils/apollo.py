@@ -139,15 +139,48 @@ class Apollo():
         with conn:
             conn.row_factory = sqlite3.Row
             cur = conn.cursor()
+            access_columns: set[str] = set()
+            if db_type == 'TCC.db':
+                try:
+                    cur.execute("PRAGMA table_info(ACCESS)")
+                    access_columns = {row[1].upper() for row in cur.fetchall()}
+                except sqlite3.OperationalError:
+                    access_columns = set()
 
             # now do all the queries for this db
             for module_query in module_queries:
                 self.logger.info(f"Executing module on: {db_fname}",
                                  extra={"apollo_module": module_query['name'], "table": db_fname})
+                if access_columns:
+                    sql = module_query['sql']
+                    sql_without_literals = re.sub(r"'[^']*'", "''", sql)
+                    uses_allowed = re.search(r'\bALLOWED\b', sql_without_literals, re.IGNORECASE)
+                    uses_auth_value = re.search(r'\bAUTH_VALUE\b', sql_without_literals, re.IGNORECASE)
+                    if uses_allowed and 'ALLOWED' not in access_columns:
+                        self.logger.info(
+                            f"Skipping module {module_query['name']} due to missing column ALLOWED",
+                            extra={"apollo_module": module_query['name']})
+                        continue
+                    if uses_auth_value and 'AUTH_VALUE' not in access_columns:
+                        self.logger.info(
+                            f"Skipping module {module_query['name']} due to missing column AUTH_VALUE",
+                            extra={"apollo_module": module_query['name']})
+                        continue
 
                 try:
                     cur.execute(module_query['sql'])
                     rows = cur.fetchall()
+                except sqlite3.OperationalError as ex:
+                    message = str(ex)
+                    if message.startswith("no such table:") or message.startswith("no such column:"):
+                        self.logger.info(
+                            f"Skipping module {module_query['name']} due to {message}",
+                            extra={"apollo_module": module_query['name']})
+                        continue
+                    self.logger.exception(
+                        f"WARNING: Cannot fetch query contents for query with name: {module_query['name']} due to {ex}",
+                        extra={"apollo_module": module_query['name']})
+                    continue
                 except Exception as ex:
                     self.logger.exception(
                         f"WARNING: Cannot fetch query contents for query with name: {module_query['name']} due to {ex}",

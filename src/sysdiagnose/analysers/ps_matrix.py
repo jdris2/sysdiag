@@ -22,7 +22,9 @@ class PsMatrixAnalyser(BaseAnalyserInterface):
         all_pids = set()
 
         ps_json = PsParser(self.config, self.case_id).get_result()
-        ps_dict = {int(p['data']['pid']): p['data'] for p in ps_json}
+        if not isinstance(ps_json, list):
+            ps_json = []
+        ps_dict = {int(p['data']['pid']): p['data'] for p in ps_json if isinstance(p, dict) and 'data' in p and 'pid' in p['data']}
         all_pids.update(ps_dict.keys())
 
         psthread_json = PsThreadParser(self.config, self.case_id).get_result()

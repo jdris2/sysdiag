@@ -35,6 +35,7 @@ class YaraAnalyser(BaseAnalyserInterface):
     # - timing with externals per file MT:  1m    multithreaded (have 2 large files and 16 threads)
 
     def execute(self):
+        ignore_logarchive = glob.glob(os.path.join(self.case_data_subfolder, 'system_logs.logarchive'))
         file_queue = self.get_target_files(
             directories=[
                 self.case_parsed_data_folder,
@@ -43,12 +44,14 @@ class YaraAnalyser(BaseAnalyserInterface):
             ignore_files=[
                 self.output_file,         # don't match on ourselves
             ],
-            ignore_folders=[
-                glob.glob(os.path.join(self.case_data_subfolder, 'system_logs.logarchive')).pop(),  # irrelevant for YARA rules
-            ]
+            ignore_folders=ignore_logarchive  # irrelevant for YARA rules
         )
 
-        rule_filepaths = self.get_valid_yara_rule_files()
+        try:
+            rule_filepaths = self.get_valid_yara_rule_files()
+        except (FileNotFoundError, ValueError) as e:
+            logger.warning(f"Skipping YARA scan: {e}")
+            return []
         rules = yara.compile(filepaths=rule_filepaths, externals=externals)
 
         results = []

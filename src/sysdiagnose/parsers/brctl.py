@@ -325,14 +325,22 @@ class BrctlParser(BaseParserInterface):
     def parse_apps_monitor(data):
         # Split the text into two parts
         parts = data.split("=======================")
+        if len(parts) < 3:
+            return {}, {}
 
         # Extract the JSON strings from each part
         json_str1 = BrctlParser.__parse_apps_monitor2json(parts[1].strip())
         json_str2 = BrctlParser.__parse_apps_monitor2json(parts[2].strip())
 
         # Load the JSON strings into Python dictionaries
-        json1 = json.loads(json_str1)
-        json2 = json.loads(json_str2)
+        try:
+            json1 = json.loads(json_str1)
+        except json.JSONDecodeError:
+            json1 = {}
+        try:
+            json2 = json.loads(json_str2)
+        except json.JSONDecodeError:
+            json2 = {}
 
         return json1, json2
 
@@ -351,10 +359,16 @@ class BrctlParser(BaseParserInterface):
 
         # ugly fixes
         last_comma_index = json_str.rfind(",")
-        json_str_new = json_str[:last_comma_index] + json_str[last_comma_index + 1:]
+        if last_comma_index == -1:
+            json_str_new = json_str
+        else:
+            json_str_new = json_str[:last_comma_index] + json_str[last_comma_index + 1:]
 
         first_brace_index = json_str_new.find("}")
-        json_str = json_str_new[:first_brace_index + 1]
+        if first_brace_index == -1:
+            json_str = json_str_new
+        else:
+            json_str = json_str_new[:first_brace_index + 1]
 
         return json_str
 

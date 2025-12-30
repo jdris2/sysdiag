@@ -32,7 +32,9 @@ class PsParser(BaseParserInterface):
     def execute(self) -> list | dict:
         for log_file in self.get_log_files():
             return self.parse_file(log_file)
-        return {'error': ['No ps.txt file present']}
+        # No ps.txt present -> return empty list so JSONL output is empty (not the string "error")
+        logger.warning('No ps.txt file present')
+        return []
 
     def parse_file(self, filename):
         result = []

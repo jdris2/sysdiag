@@ -1,0 +1,166 @@
+2025-12-28 14:41:28 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 14:41:28 - sysdiagnose.config - INFO - Case directory set to: /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85
+2025-12-28 14:41:28 - sysdiagnose.config - INFO - Parsed data directory: /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data
+2025-12-28 14:41:28 - sysdiagnose.logarchive_cache - INFO - Building Logs-Archive cache from /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl
+2025-12-28 14:43:21 - sysdiagnose.logarchive_cache - INFO - Logs-Archive cache built with 7458876 total records
+2025-12-28 14:43:21 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 14:43:21 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Network Analyzer starting
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Application Auditor starting
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Network Analyzer module starting
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Application Auditor starting
+2025-12-28 14:43:21 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Loading data files
+2025-12-28 14:43:21 - sysdiagnose.analyze_processes - INFO - Process Analyzer module starting
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Starting network extension analysis
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Loaded apps.json
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Loaded mobileinstallation.jsonl (0 entries)
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Loaded appinstallation.jsonl (0 entries)
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Loaded containermanager.jsonl (0 entries)
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Starting application analysis
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Found 0 suspicious apps
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Found 0 installation findings
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Found 0 installation anomalies
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Found 0 container issues
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Loaded: networkextension.json
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Found 1 network extension entries
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Saved 0 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_apps.json
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Risk level: LOW
+2025-12-28 14:43:21 - sysdiagnose.analyze_apps - INFO - Application Auditor completed successfully with 0 findings
+2025-12-28 14:43:21 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - WARNING - python-aho-corasick not installed – falling back to slower substring matching. Install the dependency for faster IOC scans.
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Loading IOCs from external JSON files...
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Loaded domains IOCs v1.1.0 (45 entries)
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Loaded ips IOCs v1.1.0 (13 entries)
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Loaded processes IOCs v1.1.0 (36 entries)
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Loaded paths IOCs v1.1.0 (20 entries)
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Loaded: networkextensioncache.json
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Found 1 cached network extension entries
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Scanning plists directory for networking configurations
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Loaded jailbreak IOCs v1.1.0 (19 entries)
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - IOC Scanner module starting
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Starting IOC scan with optimizations
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Parsed data directory: /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Max findings per type: 1000
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Found 44 potential files to scan
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Found 9 networking plist files
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Loaded: logs_Networking_com.apple.networkd.networknomicon.plist.json
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Loaded: logs_Networking_com.apple.networkextension.uuidcache.plist.json
+2025-12-28 14:43:21 - sysdiagnose.scan_iocs - INFO - Progress bars disabled for thread safety
+2025-12-28 14:43:21 - sysdiagnose.analyze_network - INFO - Loaded: logs_Networking_com.apple.networkextension.plist.json
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Loaded: logs_Networking_preferences.plist.json
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Loaded: logs_Networking_com.apple.networkextension.control.plist.json
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning networkextensioncache.json (0.0 MB)
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Loaded: logs_Networking_com.apple.networkd.plist.json
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning wifi_known_networks.json (0.0 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning networkextension.json (0.2 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning networkinterfaces.json (0.0 MB)
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Loaded: logs_Networking_NetworkInterfaces.plist.json
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Loaded: logs_Networking_com.apple.networkextension.cache.plist.json
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Loaded: logs_Networking_com.apple.networkextension.necp.plist.json
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Network analysis complete: 1 findings
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning transparency_json.json (0.0 MB)
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Saved 1 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_network.json
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Risk level: LOW
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Network analysis completed successfully with 1 findings
+2025-12-28 14:43:22 - sysdiagnose.analyze_network - INFO - Network Analyzer completed successfully
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning networkprefs.json (0.0 MB)
+2025-12-28 14:43:22 - sysdiagnose.analyze_processes - INFO - Analyzing process names
+2025-12-28 14:43:22 - sysdiagnose.analyze_processes - INFO - Analyzing process paths
+2025-12-28 14:43:22 - sysdiagnose.analyze_processes - INFO - Analyzing parent-child relationships
+2025-12-28 14:43:22 - sysdiagnose.analyze_processes - INFO - Analyzing process arguments
+2025-12-28 14:43:22 - sysdiagnose.analyze_processes - INFO - Saved 0 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_processes.json
+2025-12-28 14:43:22 - sysdiagnose.analyze_processes - INFO - Risk level: LOW
+2025-12-28 14:43:22 - sysdiagnose.analyze_processes - INFO - Process Analyzer module completed successfully
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning uuid2path.json (0.0 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning wifinetworks.json (0.0 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning itunesstore.json (0.0 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning remotectl_dumpstate.json (0.0 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning brctl.json (0.0 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning logdata_statistics.jsonl (26.5 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning powerlogs.jsonl (112.6 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning mobileinstallation.jsonl (0.4 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning mcsettingsevents.jsonl (0.2 MB)
+2025-12-28 14:43:22 - sysdiagnose.scan_iocs - INFO - Scanning security_sysdiagnose.jsonl (0.8 MB)
+2025-12-28 14:43:24 - sysdiagnose.scan_iocs - INFO - Scanning wifiscan.jsonl (0.0 MB)
+2025-12-28 14:43:24 - sysdiagnose.scan_iocs - INFO - Scanning spindumpnosymbols.jsonl (2.2 MB)
+2025-12-28 14:43:27 - sysdiagnose.scan_iocs - INFO - Scanning kbdebug.jsonl (0.1 MB)
+2025-12-28 14:43:28 - sysdiagnose.scan_iocs - INFO - Scanning olddsc.jsonl (3.6 MB)
+2025-12-28 14:43:31 - sysdiagnose.scan_iocs - INFO - Scanning ps.jsonl (0.4 MB)
+2025-12-28 14:43:33 - sysdiagnose.scan_iocs - INFO - Scanning shutdownlogs.jsonl (0.0 MB)
+2025-12-28 14:43:33 - sysdiagnose.scan_iocs - INFO - Scanning avconference_callsettings.jsonl (6.2 MB)
+2025-12-28 14:43:40 - sysdiagnose.scan_iocs - INFO - Scanning swcutil.jsonl (5.4 MB)
+2025-12-28 14:43:50 - sysdiagnose.scan_iocs - INFO - Scanning logdata_statistics_txt.jsonl (4.2 MB)
+2025-12-28 14:43:57 - sysdiagnose.scan_iocs - INFO - Scanning disks.jsonl (0.0 MB)
+2025-12-28 14:43:57 - sysdiagnose.scan_iocs - INFO - Scanning crashlogs.jsonl (3.1 MB)
+2025-12-28 14:44:01 - sysdiagnose.scan_iocs - INFO - Scanning wifisecurity.jsonl (0.0 MB)
+2025-12-28 14:44:01 - sysdiagnose.scan_iocs - INFO - Scanning mobilebackup.jsonl (0.0 MB)
+2025-12-28 14:44:02 - sysdiagnose.scan_iocs - INFO - Scanning accessibility_tcc.jsonl (0.1 MB)
+2025-12-28 14:44:02 - sysdiagnose.scan_iocs - INFO - Scanning battery_bdc.jsonl (3.8 MB)
+2025-12-28 14:44:10 - sysdiagnose.scan_iocs - INFO - Scanning taskinfo.jsonl (5.1 MB)
+2025-12-28 14:44:24 - sysdiagnose.scan_iocs - INFO - Scanning transparency.jsonl (0.0 MB)
+2025-12-28 14:44:24 - sysdiagnose.scan_iocs - INFO - Scanning lockdownd.jsonl (1.1 MB)
+2025-12-28 14:44:33 - sysdiagnose.scan_iocs - INFO - Scanning logarchive.jsonl (7611.1 MB)
+2025-12-28 14:44:35 - sysdiagnose.scan_iocs - INFO - Scanning mobileactivation.jsonl (0.3 MB)
+2025-12-28 14:44:36 - sysdiagnose.scan_iocs - INFO - Scanning sys.jsonl (0.0 MB)
+2025-12-28 14:59:33 - sysdiagnose.scan_iocs - WARNING - File processing timeout reached for logarchive.jsonl after 900s, stopping file scan
+2025-12-28 14:59:33 - sysdiagnose.scan_iocs - INFO - Scan complete. Found 232 IOC matches
+2025-12-28 14:59:33 - sysdiagnose.scan_iocs - INFO - Saved 232 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_scan_iocs.json
+2025-12-28 14:59:33 - sysdiagnose.scan_iocs - INFO - Risk level: CRITICAL
+2025-12-28 14:59:33 - sysdiagnose.scan_iocs - INFO - IOC Scanner module completed successfully
+2025-12-28 14:59:33 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 14:59:33 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 14:59:33 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 14:59:33 - sysdiagnose.analyze_security_events - INFO - Security Events Analyzer starting
+2025-12-28 14:59:33 - sysdiagnose.analyze_jailbreak - INFO - Jailbreak Detector starting
+2025-12-28 14:59:33 - sysdiagnose.analyze_security_events - INFO - Security Events Analyzer starting
+2025-12-28 14:59:33 - sysdiagnose.analyze_jailbreak - INFO - Jailbreak Detector starting
+2025-12-28 14:59:33 - sysdiagnose.analyze_security_events - INFO - Loading security data sources
+2025-12-28 14:59:33 - sysdiagnose.analyze_jailbreak - INFO - Loading data files
+2025-12-28 14:59:33 - sysdiagnose.analyze_crashes - INFO - Saved 3 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_crashes.json
+2025-12-28 14:59:33 - sysdiagnose.analyze_crashes - INFO - Risk level: CRITICAL
+2025-12-28 14:59:34 - sysdiagnose.analyze_jailbreak - INFO - Loaded 0 process entries, 91845 log entries, 0 system entries
+2025-12-28 14:59:34 - sysdiagnose.analyze_jailbreak - INFO - Analyzing logarchive.jsonl for rootfs modifications
+2025-12-28 14:59:34 - sysdiagnose.analyze_jailbreak - INFO - Found 2061 rootfs modification events
+2025-12-28 14:59:34 - sysdiagnose.analyze_jailbreak - INFO - Checking for system file modifications
+2025-12-28 14:59:34 - sysdiagnose.analyze_jailbreak - INFO - Checking for kernel patches and extensions
+2025-12-28 14:59:34 - sysdiagnose.analyze_jailbreak - INFO - Found 7 kernel modification indicators
+2025-12-28 14:59:34 - sysdiagnose.analyze_jailbreak - INFO - Saved 2 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_jailbreak.json
+2025-12-28 14:59:34 - sysdiagnose.analyze_jailbreak - INFO - Risk level: CRITICAL
+2025-12-28 14:59:34 - sysdiagnose.analyze_jailbreak - INFO - Jailbreak Detector completed successfully with 2 findings
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Scanned 7458876 log entries in 39.1s (cert=0, codesign=23552, sandbox=10960, keychain=0, system=303)
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Loaded 1582 security events, scanned 7458876 log entries, 192 TCC records in 39.1s
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Detecting certificate violations
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Certificate violation detection completed in 0.0s (0 findings)
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Detecting code signature failures
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Code signature detection completed in 0.2s (1 findings)
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Detecting sandbox violations
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Sandbox violation detection completed in 0.0s (1 findings)
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Detecting keychain anomalies
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Keychain anomaly detection completed in 0.0s (0 findings)
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Detecting TCC violations
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - TCC violation detection completed in 0.0s (0 findings)
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Detecting unauthorized system modifications
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - System modification detection completed in 0.0s (1 findings)
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Analysis complete. Found 3 security findings
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Saved 3 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_security_events.json
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Risk level: CRITICAL
+2025-12-28 15:00:12 - sysdiagnose.analyze_security_events - INFO - Security Events Analyzer completed successfully with 3 findings
+2025-12-28 15:00:13 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 15:00:13 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 15:00:13 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 15:00:15 - sysdiagnose.analyze_location - INFO - Saved 3 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_location.json
+2025-12-28 15:00:15 - sysdiagnose.analyze_location - INFO - Risk level: HIGH
+2025-12-28 15:00:22 - sysdiagnose.analyze_media - INFO - Saved 0 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_media.json
+2025-12-28 15:00:22 - sysdiagnose.analyze_media - INFO - Risk level: LOW
+2025-12-28 15:00:30 - sysdiagnose.analyze_comms - INFO - Saved 21 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_comms.json
+2025-12-28 15:00:30 - sysdiagnose.analyze_comms - INFO - Risk level: CRITICAL
+2025-12-28 15:00:30 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 15:00:30 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 15:00:30 - sysdiagnose.config - INFO - Logging configured - Level: INFO, File: True
+2025-12-28 15:00:30 - sysdiagnose.analyze_filesystem - INFO - Saved 0 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_filesystem.json
+2025-12-28 15:00:30 - sysdiagnose.analyze_filesystem - INFO - Risk level: LOW
+2025-12-28 15:00:30 - sysdiagnose.analyze_wifi - INFO - Saved 0 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_wifi.json
+2025-12-28 15:00:30 - sysdiagnose.analyze_wifi - INFO - Risk level: LOW
+2025-12-28 15:00:31 - sysdiagnose.analyze_power - INFO - Saved 0 findings to /Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/findings/findings_analyze_power.json
+2025-12-28 15:00:31 - sysdiagnose.analyze_power - INFO - Risk level: LOW

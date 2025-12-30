@@ -1,0 +1,2 @@
+2025-01-02 03:04:05.123 wifi: ssid=TestWiFi bssid=aa:bb:cc:dd:ee:ff channel=11 rssi=-40 security=wpa2 latitude=37.33182 longitude=-122.03118
+2025-01-02 03:04:06.123 wifi: ssid=OtherWiFi bssid=11:22:33:44:55:66 channel=6 rssi=-50 security=open latitude=37.33190 longitude=-122.03000

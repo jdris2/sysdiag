@@ -1,0 +1,2 @@
+2025-01-02 03:04:05.123 wifi: ssid=NoGeoWiFi bssid=aa:aa:aa:aa:aa:aa channel=1 rssi=-60 security=wpa2
+2025-01-02 03:04:06.123 wifi: ssid=NoGeoWiFi2 bssid=bb:bb:bb:bb:bb:bb channel=6 rssi=-70 security=open

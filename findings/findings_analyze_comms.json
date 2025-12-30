@@ -1,0 +1,559 @@
+{
+  "module": "analyze_comms",
+  "timestamp": "2025-12-28T05:00:30Z",
+  "case_id": "sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85",
+  "risk_level": "CRITICAL",
+  "findings": [
+    {
+      "id": "COMMS-001-0001",
+      "type": "file",
+      "severity": "CRITICAL",
+      "confidence": "HIGH",
+      "title": "Message database access attempt detected",
+      "description": "Log indicates access or reference to SMS/iMessage database or related components.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "onBoot:1, bundleIDs:com.apple.mobilesafari,com.toyopagroup.picaboo,com.apple.mobileslideshow,com.facebook.Messenger,cn.ubia.ucon,com.apple.InputUI,net.whatsapp.WhatsApp,com.apple.MobileSMS,com.facebook.Facebook",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bMobileSMS\\b"
+      },
+      "indicators": [
+        "sms.db",
+        "MobileSMS",
+        "IMDPersistenceAgent",
+        "imagent"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-001-0002",
+      "type": "file",
+      "severity": "CRITICAL",
+      "confidence": "HIGH",
+      "title": "Message database access attempt detected",
+      "description": "Log indicates access or reference to SMS/iMessage database or related components.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "Including software capabilities in request networking.st.roadside, networking.st.imessage-lite, networking.st.sms",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\biMessage\\b"
+      },
+      "indicators": [
+        "sms.db",
+        "MobileSMS",
+        "IMDPersistenceAgent",
+        "imagent"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-001-0003",
+      "type": "file",
+      "severity": "CRITICAL",
+      "confidence": "HIGH",
+      "title": "Message database access attempt detected",
+      "description": "Log indicates access or reference to SMS/iMessage database or related components.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "Couldn't read values in CFPrefsPlistSource<0xaef137380> (Domain: com.apple.facetime.bag, User: kCFPreferencesCurrentUser, ByHost: No, Container: (null), Contents Need Refresh: Yes): accessing these preferences requires user-preference-read or file-read-data sandbox access",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bIMDPersistence"
+      },
+      "indicators": [
+        "sms.db",
+        "MobileSMS",
+        "IMDPersistenceAgent",
+        "imagent"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-001-0004",
+      "type": "file",
+      "severity": "CRITICAL",
+      "confidence": "HIGH",
+      "title": "Message database access attempt detected",
+      "description": "Log indicates access or reference to SMS/iMessage database or related components.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "RBSStateCaptureSet Segment 5\n<RBProcessMonitorObserver| qos:25 qos:<RBSProcessStateDescriptor| values:9> configs:{\n\t\t1=\"M44-1\"\n\t}><RBProcessMonitorObserver| qos:33 qos:<RBSProcessStateDescriptor| values:1> configs:{\n\t\t1=\"M293-1\"\n\t}><RBConnectionClient| 3760 name:xpcservice<com.burbn.instagram.notificationextension([osservice<com.apple.SpringBoard>:35])>{vt hash: 0}{definition:com.burbn.instagram.notificationextension[extension][client]} entitlements:<RBEntitlements| [\n\t\t\t\n\t\t\t]> inheritanceManage",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bimagent\\b"
+      },
+      "indicators": [
+        "sms.db",
+        "MobileSMS",
+        "IMDPersistenceAgent",
+        "imagent"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-001-0005",
+      "type": "file",
+      "severity": "CRITICAL",
+      "confidence": "HIGH",
+      "title": "Message database access attempt detected",
+      "description": "Log indicates access or reference to SMS/iMessage database or related components.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "Failed to open '/private/var/mobile/Library/SMS/Sync/sync.db' for read/write access (Operation not permitted). Attemping to open as read-only",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "/Library/SMS/.*\\.db\\b"
+      },
+      "indicators": [
+        "sms.db",
+        "MobileSMS",
+        "IMDPersistenceAgent",
+        "imagent"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-002-0001",
+      "type": "security",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "Call log related activity observed",
+      "description": "Unified logs reference call history or telephony components which may indicate access or modification.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "RegisterEventID 'com.apple.callservicesd.cancelAddMember'",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bcallservicesd\\b"
+      },
+      "indicators": [
+        "CallHistory",
+        "callservicesd",
+        "CommCenter"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-002-0002",
+      "type": "security",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "Call log related activity observed",
+      "description": "Unified logs reference call history or telephony components which may indicate access or modification.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "Acquiring assertion targeting [osservice<com.apple.telephonyutilities.callservicesd>:140] from originator [osservice<com.apple.telephonyutilities.callservicesd>:140] with description <RBSAssertionDescriptor| \"com.apple.callhistory.save\" ID:34-140-24175 target:140 attributes:[\n\t<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( PreventTaskSuspend )>,\n\t<RBSAcquisitionCompletionAttribute| policy:AfterValidation>\n\t]>",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bCallHistory(\\.storedata|\\.sqlite|\\.db)?\\b"
+      },
+      "indicators": [
+        "CallHistory",
+        "callservicesd",
+        "CommCenter"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-002-0003",
+      "type": "security",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "Call log related activity observed",
+      "description": "Unified logs reference call history or telephony components which may indicate access or modification.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "Process CommCenter.101 Created SystemIsActive \"com.apple.ipTelephony.registration.ims.cell\" age:00:00:00  id:51539645418 [System: SysAct]",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bCommCenter\\b"
+      },
+      "indicators": [
+        "CallHistory",
+        "callservicesd",
+        "CommCenter"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-002-0004",
+      "type": "security",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "Call log related activity observed",
+      "description": "Unified logs reference call history or telephony components which may indicate access or modification.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "Executing launch request for xpcservice<com.apple.telephony.SettingsCellularAppIntentsExtension([osservice<com.apple.linkd>:190])>{vt hash: 116924404}{definition:com.apple.telephony.SettingsCellularAppIntentsExtension[extension][client]} (Launching extension com.apple.telephony.SettingsCellularAppIntentsExtension(C84C2287-EC84-5711-99B7-4A1D5960849A for host 190) from requestor: [xpcservice<com.apple.extensionkitservice([osservice<com.apple.linkd>:190])>{vt hash: 0}{definition:com.apple.extensio",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\btelephony\\b"
+      },
+      "indicators": [
+        "CallHistory",
+        "callservicesd",
+        "CommCenter"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-003-0001",
+      "type": "file",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "Contacts database access activity",
+      "description": "Unified logs reference Contacts/AddressBook database or API access.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "RBAssertionManager\n<RBAssertionManager| assertionCount:67 systemState:<RBMutableSystemState| > eventQueueCount:9 processStates:{\n\tosservice<com.apple.homeeventsd>=\"<RBProcessState| role:None>\"\n\tosservice<com.apple.CallHistorySyncHelper>=\"<RBProcessState| role:None>\"\n\tosservice<com.apple.mobiletimerd>=\"<RBProcessState| role:None>\"\n\tosservice<com.apple.maps.destinationd>=\"<RBProcessState| role:None>\"\n\tosservice<com.apple.siriactionsd>=\"<RBProcessState| role:None>\"\n\tosservice<com.apple.pluginkit.pk",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bcontactsd\\b"
+      },
+      "indicators": [
+        "AddressBook",
+        "CNContactStore",
+        "contactsd"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-003-0002",
+      "type": "file",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "Contacts database access activity",
+      "description": "Unified logs reference Contacts/AddressBook database or API access.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "CoreData+CloudKit: -[NSCloudKitMirroringDelegate checkAndScheduleImportIfNecessaryFromPush:fromErrorRecovery:fromShareAccept:andStartAfterDate:]_block_invoke(3433): <private>: Scheduling automated import with activity (<private>): <CKSchedulerActivity: 0xbe5029920; identifier=com.apple.coredata.cloudkit.activity.import.908635B2-FBC2-49B4-AC76-F0CD5375A3FC, priority=2, container=com.apple.contacts.posters:Production, relatedApplications=(\n    \"com.apple.contacts.postersyncd\"\n), xpcActivityCriteri",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bContacts\\b"
+      },
+      "indicators": [
+        "AddressBook",
+        "CNContactStore",
+        "contactsd"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-004-0001",
+      "type": "security",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "title": "Push notification interception-related activity",
+      "description": "Logs reference Apple Push Service/notification components with potential interception/forwarding context.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "Process apsd.138 SessionEnded NoIdleSleepAssertion \"com.apple.apsd-connectionestablish-push.apple.com-NonCellular\" age:00:00:07  id:4295004942 [System: No Assertions]",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bapsd\\b"
+      },
+      "indicators": [
+        "apsd",
+        "ApplePushService",
+        "usernotificationsd"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-004-0002",
+      "type": "security",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "title": "Push notification interception-related activity",
+      "description": "Logs reference Apple Push Service/notification components with potential interception/forwarding context.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "RBSStateCaptureSet Segment 2\n<RBAssertion| identifier:34-35-15 target:[osservice<com.apple.SpringBoard>:35](UIRootWindow:0x7bae14000) explanation:\"creating 35<UIRootWindow:0x7bae14000> visibility\" active originator:[osservice<com.apple.SpringBoard>:35] transientState:<RBAssertionTransientState| policies:[\n\t\n\t]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00 runningReason:0 legRes:0 doms:(null) invOnConds:(null)> processState:<RBProcessState| role",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\busernotificationsd\\b"
+      },
+      "indicators": [
+        "apsd",
+        "ApplePushService",
+        "usernotificationsd"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-004-0003",
+      "type": "security",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "title": "Push notification interception-related activity",
+      "description": "Logs reference Apple Push Service/notification components with potential interception/forwarding context.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "BulletinBoard - SectionInfo\n{\n    \"au.com.amaysim.AmaySimiPhone\" =     {\n        AppName = amaysim;\n        DisplayName = amaysim;\n        HiddenFromSettings = NO;\n        HiddenWeeApp = NO;\n        ManagedSettings = Unmanaged;\n        SectionInfoSettings =         {\n            AlertType = None;\n            AnnounceNotifications = Disabled;\n            Authorized = Denied;\n            ContentPreviewSetting = \"Always show\";\n            CustomSettingsLink = NO;\n            GroupingSetting = Defau",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bBulletinBoard\\b"
+      },
+      "indicators": [
+        "apsd",
+        "ApplePushService",
+        "usernotificationsd"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-004-0004",
+      "type": "security",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "title": "Push notification interception-related activity",
+      "description": "Logs reference Apple Push Service/notification components with potential interception/forwarding context.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "Threshold reached when entity: (uuid: A0C471D3-5B04-397D-9788-94365D0343CC euuid: A0C471D3-5B04-397D-9788-94365D0343CC pid: 138 epid: 138 process: <private> bundle id: com.apple.datausage.applepushservice) consumed: (24543 bytes) on source: (identifier:  271025)",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "ApplePushService"
+      },
+      "indicators": [
+        "apsd",
+        "ApplePushService",
+        "usernotificationsd"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-005-0001",
+      "type": "process",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "title": "VoIP/CallKit/FaceTime-related monitoring activity",
+      "description": "Logs reference VoIP frameworks or third-party messaging apps; may indicate monitoring hooks.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "onBoot:1, bundleIDs:com.apple.mobilesafari,com.toyopagroup.picaboo,com.apple.mobileslideshow,com.facebook.Messenger,cn.ubia.ucon,com.apple.InputUI,net.whatsapp.WhatsApp,com.apple.MobileSMS,com.facebook.Facebook",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "WhatsApp|Telegram|Signal|Viber"
+      },
+      "indicators": [
+        "AVConference",
+        "CallKit",
+        "VoIP"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-005-0002",
+      "type": "process",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "title": "VoIP/CallKit/FaceTime-related monitoring activity",
+      "description": "Logs reference VoIP frameworks or third-party messaging apps; may indicate monitoring hooks.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "BUG IN <private>! They are attempting to assume an identity that they aren't entitled to: com.apple.facetime/0",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bAVConference\\b|\\bavconference\\b|\\bFaceTime\\b"
+      },
+      "indicators": [
+        "AVConference",
+        "CallKit",
+        "VoIP"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-005-0003",
+      "type": "process",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "title": "VoIP/CallKit/FaceTime-related monitoring activity",
+      "description": "Logs reference VoIP frameworks or third-party messaging apps; may indicate monitoring hooks.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "Acquiring assertion targeting [app<com.toyopagroup.picaboo(FEEDEEEE-DDDD-CCCC-BBBB-0000000001F5)>:3904] from originator [osservice<com.apple.telephonyutilities.callservicesd>:140] with description <RBSAssertionDescriptor| \"CSDVoIPProcessAssertion-com.toyopagroup.picaboo\" ID:34-140-24047 target:app<com.toyopagroup.picaboo((null))> attributes:[\n\t<RBSLegacyAttribute| requestedReason:VoIP reason:VoIP flags:( PreventTaskSuspend PreventTaskThrottleDown WantsForegroundResourcePriority )>,\n\t<RBSAcquisit",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bVoIP\\b"
+      },
+      "indicators": [
+        "AVConference",
+        "CallKit",
+        "VoIP"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-005-0004",
+      "type": "process",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "title": "VoIP/CallKit/FaceTime-related monitoring activity",
+      "description": "Logs reference VoIP frameworks or third-party messaging apps; may indicate monitoring hooks.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "RBSStateCaptureSet Segment 15\n<RBConnectionClient| 3612 name:xpcservice<com.apple.devicemanagementclient.MCUIAppIntents([osservice<com.apple.linkd>:190])>{vt hash: 61236429}{definition:com.apple.devicemanagementclient.MCUIAppIntents[extension][client]} entitlements:<RBEntitlements| [\n\t\t\tcom.apple.assertiond.app-state-monitor\n\t\t\t]> inheritanceManager:<RBClientInheritanceManager| >><RBConnectionClient| 3624 name:xpcservice<com.apple.TelephonyUtilities.IntelligenceIntents([osservice<com.apple.chron",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "com\\.apple\\.avconference"
+      },
+      "indicators": [
+        "AVConference",
+        "CallKit",
+        "VoIP"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-005-0005",
+      "type": "process",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "title": "VoIP/CallKit/FaceTime-related monitoring activity",
+      "description": "Logs reference VoIP frameworks or third-party messaging apps; may indicate monitoring hooks.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "RBAssertionManager\n<RBAssertionManager| assertionCount:72 systemState:<RBMutableSystemState| > eventQueueCount:0 processStates:{\n\tosservice<com.apple.homeeventsd>=\"<RBProcessState| role:None>\"\n\tosservice<com.apple.CallHistorySyncHelper>=\"<RBProcessState| role:None>\"\n\tosservice<com.apple.mobiletimerd>=\"<RBProcessState| role:None>\"\n\tosservice<com.apple.contacts.postersyncd>=\"<RBProcessState| role:None>\"\n\tosservice<com.apple.maps.destinationd>=\"<RBProcessState| role:None>\"\n\tosservice<com.apple.siri",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "\\bCallKit\\b"
+      },
+      "indicators": [
+        "AVConference",
+        "CallKit",
+        "VoIP"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "COMMS-007-0001",
+      "type": "security",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "Potential unauthorized contact syncing",
+      "description": "Logs reference contacts synchronization; verify account/source legitimacy.",
+      "evidence": {
+        "process": "<unknown>",
+        "message": "DataAccess State\nAccountID: A5FC3C01-B78F-40B0-929E-E61A9B54CEDE (\"iCloud\")\nStats DAStatusReport 0x782c2cf00: {\n    DASRAccountType = \"com.apple.account.CalDAV\";\n    DASRDisplayName = iCloud;\n    DASRLastSuccessNetworkRequestDate = \"2025-12-27 10:45:07 +0000\";\n    DASRPersistentUUID = \"A5FC3C01-B78F-40B0-929E-E61A9B54CEDE\";\n    DASRSuccessfulRequests = 3;\n    DASRSyncingAllowed = 1;\n    DASRTimeInNetworking = \"15.07876694202423\";\n    DASRTimeSpan = \"14242.93016505241\";\n}\nDATaskManager <DACoreDAV",
+        "subsystem": "",
+        "timestamp": "",
+        "imagePath": "",
+        "pattern": "CardDAV|Exchange.*Contacts"
+      },
+      "indicators": [
+        "ContactsSync",
+        "CardDAV",
+        "Exchange"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "/Users/joe/Desktop/EC-DIGIT-CSIRC/sysdiagnose/cases/sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85/parsed_data/logarchive.jsonl"
+      ]
+    }
+  ],
+  "summary": {
+    "total_findings": 21,
+    "by_severity": {
+      "critical": 5,
+      "high": 4,
+      "medium": 12,
+      "low": 0
+    },
+    "by_confidence": {
+      "high": 5,
+      "medium": 11,
+      "low": 5
+    }
+  },
+  "statistics": {
+    "by_type": {
+      "file": 7,
+      "security": 9,
+      "process": 5
+    }
+  }
+}

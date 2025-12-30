@@ -1,0 +1,119 @@
+{
+  "module": "analyze_location",
+  "timestamp": "2025-12-28T05:00:15Z",
+  "case_id": "sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85",
+  "risk_level": "HIGH",
+  "findings": [
+    {
+      "id": "LOC-GPS-001",
+      "type": "location",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "title": "Excessive GPS usage by ",
+      "description": "App '' accessed GPS 11724 times, significantly above normal thresholds.",
+      "evidence": {
+        "app": "",
+        "gps_access_count": 11724,
+        "first_seen": "",
+        "last_seen": "",
+        "sample_messages": [
+          "WiFiEnh_: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x1) downlink(1849.500000 ~ 1864.500000) uplink(0.000000 ~ 0.000000), wifiChannel(11), wifiBandwidth(40), wifiCenterFreq(2462), gpsRadioActive(0)",
+          "WiFiEnh_: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x1) downlink(1849.500000 ~ 1864.500000) uplink(1754.500000 ~ 1769.500000), wifiChannel(11), wifiBandwidth(40), wifiCenterFreq(2462), gpsRadioActive(0)",
+          "WiFiEnh_: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x1) downlink(1849.500000 ~ 1864.500000) uplink(1754.500000 ~ 1769.500000), wifiChannel(11), wifiBandwidth(40), wifiCenterFreq(2462), gpsRadioActive(0)",
+          "WiFiEnh_: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x1) downlink(1849.500000 ~ 1864.500000) uplink(1754.500000 ~ 1769.500000), wifiChannel(11), wifiBandwidth(40), wifiCenterFreq(2462), gpsRadioActive(0)",
+          "WiFiEnh_: Try to find WiFi antenna or Cell Tx power constraints for bandinfoType(0x1) downlink(1849.500000 ~ 1864.500000) uplink(1754.500000 ~ 1769.500000), wifiChannel(11), wifiBandwidth(40), wifiCenterFreq(2462), gpsRadioActive(0)"
+        ]
+      },
+      "indicators": [
+        "excessive_gps_usage"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "LOC-SEN-001",
+      "type": "sensor",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "title": "Excessive sensor access by ",
+      "description": "App '' accessed motion sensors 3527 times. Sensors: compass, proximity, motion, gyroscope.",
+      "evidence": {
+        "app": "",
+        "total_sensor_accesses": 3527,
+        "sensor_breakdown": {
+          "compass": 2749,
+          "proximity": 680,
+          "motion": 28,
+          "gyroscope": 70
+        },
+        "first_seen": "",
+        "last_seen": ""
+      },
+      "indicators": [
+        "excessive_sensor_access"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "logarchive.jsonl"
+      ]
+    },
+    {
+      "id": "LOC-GEO-001",
+      "type": "location",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "Geofencing configuration by ",
+      "description": "App '' configured 328 geofencing regions. This enables location-triggered actions.",
+      "evidence": {
+        "app": "",
+        "geofence_operations": 328,
+        "first_seen": "",
+        "last_seen": "",
+        "sample_messages": [
+          "Loaded extension com.apple.findmy.FindMyNotificationsContentExtension for categories [ GEOFENCE_TRIGGER, GEOFENCE, GEOFENCE_RECEIVE ] with attributes: {\n    NSExtensionPointName = \"com.apple.usernotifications.content-extension\";\n    NSExtensionPointVersion = \"1.0\";\n    NSExtensionVersion = \"1.0\";\n    UNNotificationExtensionCategory =     (\n        \"GEOFENCE_TRIGGER\",\n        GEOFENCE,\n        \"GEOFENCE_RECEIVE\"\n    );\n    UNNotificationExtensionDefaultContentHidden = 1;\n    UNNotificationExtensionInitialContentSizeRatio = \"0.75\";\n    UNNotificationExtensionUserInteractionEnabled = 1;\n}",
+          "Loaded extension com.apple.findmy.FindMyNotificationsContentExtension for categories [ GEOFENCE_TRIGGER, GEOFENCE, GEOFENCE_RECEIVE ] with attributes: {\n    NSExtensionPointName = \"com.apple.usernotifications.content-extension\";\n    NSExtensionPointVersion = \"1.0\";\n    NSExtensionVersion = \"1.0\";\n    UNNotificationExtensionCategory =     (\n        \"GEOFENCE_TRIGGER\",\n        GEOFENCE,\n        \"GEOFENCE_RECEIVE\"\n    );\n    UNNotificationExtensionDefaultContentHidden = 1;\n    UNNotificationExtensionInitialContentSizeRatio = \"0.75\";\n    UNNotificationExtensionUserInteractionEnabled = 1;\n}",
+          "Loaded extension com.apple.findmy.FindMyNotificationsContentExtension for categories [ GEOFENCE_TRIGGER, GEOFENCE, GEOFENCE_RECEIVE ] with attributes: {\n    NSExtensionPointName = \"com.apple.usernotifications.content-extension\";\n    NSExtensionPointVersion = \"1.0\";\n    NSExtensionVersion = \"1.0\";\n    UNNotificationExtensionCategory =     (\n        \"GEOFENCE_TRIGGER\",\n        GEOFENCE,\n        \"GEOFENCE_RECEIVE\"\n    );\n    UNNotificationExtensionDefaultContentHidden = 1;\n    UNNotificationExtensionInitialContentSizeRatio = \"0.75\";\n    UNNotificationExtensionUserInteractionEnabled = 1;\n}"
+        ]
+      },
+      "indicators": [
+        "geofencing_configured"
+      ],
+      "timestamp": "",
+      "source_files": [
+        "logarchive.jsonl"
+      ]
+    }
+  ],
+  "summary": {
+    "total_findings": 3,
+    "by_severity": {
+      "critical": 0,
+      "high": 2,
+      "medium": 1,
+      "low": 0
+    },
+    "by_confidence": {
+      "high": 0,
+      "medium": 3,
+      "low": 0
+    }
+  },
+  "statistics": {
+    "by_type": {
+      "location": 2,
+      "sensor": 1
+    }
+  },
+  "additional_statistics": {
+    "apps_with_location_access": 1,
+    "unique_sensors_accessed": 4,
+    "sensor_types": [
+      "proximity",
+      "gyroscope",
+      "compass",
+      "motion"
+    ]
+  }
+}

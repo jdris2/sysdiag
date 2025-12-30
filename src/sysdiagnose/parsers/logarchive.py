@@ -221,11 +221,15 @@ class LogarchiveParser(BaseParserInterface):
             # read each line, convert line by line and write the output directly to the new file
             # this approach limits memory consumption
             for line in LogarchiveParser.__execute_cmd_and_yield_result(cmd_array):
+                # Skip empty/non-JSON lines that some log versions emit (progress bars, separators, etc.)
+                if not line or not line.lstrip().startswith('{'):
+                    continue
                 try:
                     entry_json = LogarchiveParser.convert_entry_to_unifiedlog_format(json.loads(line))
                     f_out.write(json.dumps(entry_json) + '\n')
                 except json.JSONDecodeError as e:
-                    logger.warning(f"WARNING: error parsing JSON {line} - {e}", exc_info=True)
+                    logger.debug(f"Skipping non-JSON line from log show: {line.strip()} - {e}")
+                    continue
                 except KeyError:
                     # last line of log does not contain 'time' field, nor the rest of the data.
                     # so just ignore it and all the rest.
@@ -256,13 +260,16 @@ class LogarchiveParser(BaseParserInterface):
         # read each line, convert line by line and write the output directly to the new file
         # this approach limits memory consumption
         for line in LogarchiveParser.__execute_cmd_and_yield_result(cmd_array):
+            # Skip empty/non-JSON lines
+            if not line or not line.lstrip().startswith('{'):
+                continue
             try:
                 entry_json = LogarchiveParser.convert_entry_to_unifiedlog_format(json.loads(line))
                 yield entry_json
             except json.JSONDecodeError:
-                pass
+                continue
             except KeyError:
-                pass
+                continue
 
     def __execute_cmd_and_yield_result(cmd_array: list) -> Generator[dict, None, None]:
         '''

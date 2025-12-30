@@ -1,0 +1,30 @@
+{
+  "module": "analyze_filesystem",
+  "timestamp": "2025-12-28T05:00:30Z",
+  "case_id": "sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85",
+  "risk_level": "LOW",
+  "findings": [],
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "by_confidence": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    }
+  },
+  "statistics": {
+    "by_type": {}
+  },
+  "additional_statistics": {
+    "launch_agents_daemons_analyzed": 0,
+    "suspicious_files_detected": 0,
+    "suspicious_plists_detected": 0,
+    "recently_modified_system_files": 0
+  }
+}

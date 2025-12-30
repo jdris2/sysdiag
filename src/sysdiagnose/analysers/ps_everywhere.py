@@ -175,10 +175,16 @@ class PsEverywhereAnalyser(BaseAnalyserInterface):
         """
         entity_type = 'ps.txt'
         try:
-            for p in PsParser(self.config, self.case_id).get_result():
+            ps_results = PsParser(self.config, self.case_id).get_result()
+            if not isinstance(ps_results, list):
+                logger.warning(f"No valid results from PsParser (type={type(ps_results).__name__})")
+                return
+            for p in ps_results:
+                if not isinstance(p, dict):
+                    continue
                 ps_event = Event(
                     datetime=datetime.fromisoformat(p['datetime']),
-                    message= self._strip_flags(p['data']['command']),
+                    message=self._strip_flags(p['data']['command']),
                     timestamp_desc=p['timestamp_desc'],
                     module=self.module_name,
                     data={'source': entity_type}
@@ -196,7 +202,13 @@ class PsEverywhereAnalyser(BaseAnalyserInterface):
         """
         entity_type = 'psthread.txt'
         try:
-            for p in PsThreadParser(self.config, self.case_id).get_result():
+            psthread_results = PsThreadParser(self.config, self.case_id).get_result()
+            if not isinstance(psthread_results, list):
+                logger.warning(f"No valid results from PsThreadParser (type={type(psthread_results).__name__})")
+                return
+            for p in psthread_results:
+                if not isinstance(p, dict):
+                    continue
                 ps_event = Event(
                     datetime=datetime.fromisoformat(p['datetime']),
                     message=self._strip_flags(p['data']['command']),
@@ -381,17 +393,19 @@ class PsEverywhereAnalyser(BaseAnalyserInterface):
         entity_type = 'remotectl_dumpstate.txt'
         try:
             remotectl_dumpstate_json = RemotectlDumpstateParser(self.config, self.case_id).get_result()
-            if remotectl_dumpstate_json:
-                for p in remotectl_dumpstate_json['Local device']['Services']:
-                    if self.add_if_full_path_is_not_in_set(self._strip_flags(p)):
-                        # FIXME: what timestamp to use here?
-                        yield Event(
-                            datetime=self.sysdiagnose_creation_datetime,
-                            message=self._strip_flags(p),
-                            timestamp_desc="Existing service at sysdiagnose creation time",
-                            module=self.module_name,
-                            data={'source': entity_type}
-                        ).to_dict()
+            if not isinstance(remotectl_dumpstate_json, dict) or 'Local device' not in remotectl_dumpstate_json:
+                logger.warning("remotectl_dumpstate.json missing 'Local device' section; skipping")
+                return
+            for p in remotectl_dumpstate_json['Local device'].get('Services', []):
+                if self.add_if_full_path_is_not_in_set(self._strip_flags(p)):
+                    # FIXME: what timestamp to use here?
+                    yield Event(
+                        datetime=self.sysdiagnose_creation_datetime,
+                        message=self._strip_flags(p),
+                        timestamp_desc="Existing service at sysdiagnose creation time",
+                        module=self.module_name,
+                        data={'source': entity_type}
+                    ).to_dict()
         except Exception as e:
             logger.exception(f"ERROR while extracting {entity_type}. {e}")
 

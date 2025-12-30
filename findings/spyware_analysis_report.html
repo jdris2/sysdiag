@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Spyware Forensic Analysis Report</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+        }
+        .risk-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .risk-CRITICAL {
+            background: #dc3545;
+            color: white;
+        }
+        .risk-HIGH {
+            background: #fd7e14;
+            color: white;
+        }
+        .risk-MEDIUM {
+            background: #ffc107;
+            color: #333;
+        }
+        .risk-LOW {
+            background: #28a745;
+            color: white;
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #555;
+            margin-top: 20px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        .stat-box .label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+        .stat-box .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+        }
+        .finding {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #666;
+        }
+        .finding.severity-CRITICAL {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+        .finding.severity-HIGH {
+            border-left-color: #fd7e14;
+            background: #fff8f0;
+        }
+        .finding.severity-MEDIUM {
+            border-left-color: #ffc107;
+            background: #fffef0;
+        }
+        .finding .finding-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .finding .finding-meta {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .finding .finding-description {
+            color: #555;
+        }
+        .recommendation {
+            background: #e7f3ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #0066cc;
+        }
+        .recommendation.priority-IMMEDIATE {
+            background: #ffe7e7;
+            border-left-color: #dc3545;
+        }
+        .recommendation.priority-URGENT {
+            background: #fff3e0;
+            border-left-color: #fd7e14;
+        }
+        .recommendation .rec-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        .recommendation .rec-priority {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .priority-IMMEDIATE {
+            background: #dc3545;
+            color: white;
+        }
+        .priority-URGENT {
+            background: #fd7e14;
+            color: white;
+        }
+        .priority-HIGH {
+            background: #ffc107;
+            color: #333;
+        }
+        .priority-MEDIUM {
+            background: #17a2b8;
+            color: white;
+        }
+        .priority-LOW {
+            background: #6c757d;
+            color: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        .footer {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔍 iPhone Spyware Forensic Analysis Report</h1>
+        <p>Case ID: sysdiagnose_2025.12.28_04_41_12_1000_iPhone_OS_iPhone_23B85</p>
+        <p>Analysis Date: 2025-12-28 05:00:31 UTC</p>
+        <div style="margin-top: 15px;">
+            <span class="risk-badge risk-CRITICAL">CRITICAL RISK</span>
+            <span style="margin-left: 15px; font-size: 1.2em;">Risk Score: 66.32/100</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📊 Executive Summary</h2>
+        <div class="stats">
+            <div class="stat-box">
+                <div class="label">Modules Analyzed</div>
+                <div class="value">14</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">Total Findings</div>
+                <div class="value">265</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">Critical Issues</div>
+                <div class="value" style="color: #dc3545;">241</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">High Priority</div>
+                <div class="value" style="color: #fd7e14;">9</div>
+            </div>
+        </div>
+        
+        <h3>Severity Breakdown</h3>
+        <table>
+            <tr>
+                <th>Severity</th>
+                <th>Count</th>
+            </tr>
+            <tr>
+                <td>Critical</td>
+                <td>241</td>
+            </tr>
+            <tr>
+                <td>High</td>
+                <td>9</td>
+            </tr>
+            <tr>
+                <td>Medium</td>
+                <td>14</td>
+            </tr>
+            <tr>
+                <td>Low</td>
+                <td>1</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>🚨 Critical Findings</h2>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Message database access attempt detected</div>
+            <div class="finding-meta">Module: analyze_comms | Confidence: HIGH</div>
+            <div class="finding-description">Log indicates access or reference to SMS/iMessage database or related components.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Message database access attempt detected</div>
+            <div class="finding-meta">Module: analyze_comms | Confidence: HIGH</div>
+            <div class="finding-description">Log indicates access or reference to SMS/iMessage database or related components.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Message database access attempt detected</div>
+            <div class="finding-meta">Module: analyze_comms | Confidence: HIGH</div>
+            <div class="finding-description">Log indicates access or reference to SMS/iMessage database or related components.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Message database access attempt detected</div>
+            <div class="finding-meta">Module: analyze_comms | Confidence: HIGH</div>
+            <div class="finding-description">Log indicates access or reference to SMS/iMessage database or related components.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Message database access attempt detected</div>
+            <div class="finding-meta">Module: analyze_comms | Confidence: HIGH</div>
+            <div class="finding-description">Log indicates access or reference to SMS/iMessage database or related components.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Kernel panic detected (1 occurrences)</div>
+            <div class="finding-meta">Module: analyze_crashes | Confidence: HIGH</div>
+            <div class="finding-description">Kernel panics indicate severe system instability or potential kernel-level exploits. This is a critical indicator.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Root filesystem modifications detected (2061 events)</div>
+            <div class="finding-meta">Module: analyze_jailbreak | Confidence: MEDIUM</div>
+            <div class="finding-description">System logs indicate root filesystem remounts or snapshot modifications, typically associated with jailbreaking.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Kernel modifications detected (7 indicators)</div>
+            <div class="finding-meta">Module: analyze_jailbreak | Confidence: MEDIUM</div>
+            <div class="finding-description">System shows evidence of kernel patches or extensions, indicating deep system-level compromise.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Unauthorized System Modifications Detected (303 events)</div>
+            <div class="finding-meta">Module: analyze_security_events | Confidence: HIGH</div>
+            <div class="finding-description">System integrity violations detected. This may indicate disabled security features (SIP), unauthorized kernel extensions, or rootkit-like modifications.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Detected JAILBREAK IOC: ['0']</div>
+            <div class="finding-meta">Module: scan_iocs | Confidence: MEDIUM</div>
+            <div class="finding-description">Found known spyware indicator of type 'jailbreak'. IOCs: 0. This matches known Pegasus/NSO/Predator/LightSpy infrastructure.</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>💡 Recommendations</h2>
+
+        <div class="recommendation priority-IMMEDIATE">
+            <span class="rec-priority priority-IMMEDIATE">IMMEDIATE</span>
+            <div class="rec-title">Device Isolation</div>
+            <div>Immediately isolate the device from all networks (WiFi, cellular data). Enable Airplane Mode.</div>
+        </div>
+
+        <div class="recommendation priority-IMMEDIATE">
+            <span class="rec-priority priority-IMMEDIATE">IMMEDIATE</span>
+            <div class="rec-title">Professional Forensic Analysis</div>
+            <div>Contact cybersecurity professionals or law enforcement for comprehensive forensic analysis.</div>
+        </div>
+
+        <div class="recommendation priority-URGENT">
+            <span class="rec-priority priority-URGENT">URGENT</span>
+            <div class="rec-title">Account Security Review</div>
+            <div>Change passwords for all critical accounts (email, banking, social media) from a clean device.</div>
+        </div>
+
+        <div class="recommendation priority-URGENT">
+            <span class="rec-priority priority-URGENT">URGENT</span>
+            <div class="rec-title">Enable Lockdown Mode</div>
+            <div>Enable iOS Lockdown Mode to restrict potential attack vectors.</div>
+        </div>
+
+        <div class="recommendation priority-HIGH">
+            <span class="rec-priority priority-HIGH">HIGH</span>
+            <div class="rec-title">Evidence Preservation</div>
+            <div>Preserve all forensic evidence (sysdiagnose, backups) for potential legal proceedings.</div>
+        </div>
+
+        <div class="recommendation priority-HIGH">
+            <span class="rec-priority priority-HIGH">HIGH</span>
+            <div class="rec-title">iOS Update</div>
+            <div>Update to the latest iOS version after forensic analysis is complete.</div>
+        </div>
+
+        <div class="recommendation priority-MEDIUM">
+            <span class="rec-priority priority-MEDIUM">MEDIUM</span>
+            <div class="rec-title">Factory Reset</div>
+            <div>Perform a factory reset and restore from a verified clean backup or set up as new device.</div>
+        </div>
+
+        <div class="recommendation priority-MEDIUM">
+            <span class="rec-priority priority-MEDIUM">MEDIUM</span>
+            <div class="rec-title">Monitoring</div>
+            <div>Implement ongoing monitoring for unusual device behavior, battery drain, or network activity.</div>
+        </div>
+
+        <div class="recommendation priority-LOW">
+            <span class="rec-priority priority-LOW">LOW</span>
+            <div class="rec-title">Security Awareness</div>
+            <div>Review phishing attempts, suspicious messages, and social engineering tactics that may have led to compromise.</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📋 Detailed Findings by Category</h2>
+        <h3>FILE (7 findings)</h3>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Message database access attempt detected</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: CRITICAL | 
+                Confidence: HIGH |
+                Type: file
+            </div>
+            <div class="finding-description">Log indicates access or reference to SMS/iMessage database or related components.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Message database access attempt detected</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: CRITICAL | 
+                Confidence: HIGH |
+                Type: file
+            </div>
+            <div class="finding-description">Log indicates access or reference to SMS/iMessage database or related components.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Message database access attempt detected</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: CRITICAL | 
+                Confidence: HIGH |
+                Type: file
+            </div>
+            <div class="finding-description">Log indicates access or reference to SMS/iMessage database or related components.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Message database access attempt detected</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: CRITICAL | 
+                Confidence: HIGH |
+                Type: file
+            </div>
+            <div class="finding-description">Log indicates access or reference to SMS/iMessage database or related components.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Message database access attempt detected</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: CRITICAL | 
+                Confidence: HIGH |
+                Type: file
+            </div>
+            <div class="finding-description">Log indicates access or reference to SMS/iMessage database or related components.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">Contacts database access activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: MEDIUM |
+                Type: file
+            </div>
+            <div class="finding-description">Unified logs reference Contacts/AddressBook database or API access.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">Contacts database access activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: MEDIUM |
+                Type: file
+            </div>
+            <div class="finding-description">Unified logs reference Contacts/AddressBook database or API access.</div>
+        </div>
+        <h3>SECURITY (246 findings)</h3>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">Call log related activity observed</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Unified logs reference call history or telephony components which may indicate access or modification.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">Call log related activity observed</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Unified logs reference call history or telephony components which may indicate access or modification.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">Call log related activity observed</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Unified logs reference call history or telephony components which may indicate access or modification.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">Call log related activity observed</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Unified logs reference call history or telephony components which may indicate access or modification.</div>
+        </div>
+
+        <div class="finding severity-HIGH">
+            <div class="finding-title">Push notification interception-related activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: HIGH | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Logs reference Apple Push Service/notification components with potential interception/forwarding context.</div>
+        </div>
+
+        <div class="finding severity-HIGH">
+            <div class="finding-title">Push notification interception-related activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: HIGH | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Logs reference Apple Push Service/notification components with potential interception/forwarding context.</div>
+        </div>
+
+        <div class="finding severity-HIGH">
+            <div class="finding-title">Push notification interception-related activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: HIGH | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Logs reference Apple Push Service/notification components with potential interception/forwarding context.</div>
+        </div>
+
+        <div class="finding severity-HIGH">
+            <div class="finding-title">Push notification interception-related activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: HIGH | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Logs reference Apple Push Service/notification components with potential interception/forwarding context.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">Potential unauthorized contact syncing</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Logs reference contacts synchronization; verify account/source legitimacy.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Root filesystem modifications detected (2061 events)</div>
+            <div class="finding-meta">
+                Module: analyze_jailbreak | 
+                Severity: CRITICAL | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">System logs indicate root filesystem remounts or snapshot modifications, typically associated with jailbreaking.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Kernel modifications detected (7 indicators)</div>
+            <div class="finding-meta">
+                Module: analyze_jailbreak | 
+                Severity: CRITICAL | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">System shows evidence of kernel patches or extensions, indicating deep system-level compromise.</div>
+        </div>
+
+        <div class="finding severity-HIGH">
+            <div class="finding-title">Code Signature Validation Failures (23256 events)</div>
+            <div class="finding-meta">
+                Module: analyze_security_events | 
+                Severity: HIGH | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Code signature failures detected. 0 involve suspicious processes or paths commonly associated with spyware. Unsigned or improperly signed binaries can bypass security controls.</div>
+        </div>
+
+        <div class="finding severity-HIGH">
+            <div class="finding-title">Sandbox Violations Detected (10960 events)</div>
+            <div class="finding-meta">
+                Module: analyze_security_events | 
+                Severity: HIGH | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Sandbox violations indicate attempts to access resources outside allowed boundaries. While some may be benign, repeated violations can indicate privilege escalation attempts or sandbox escape exploits.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Unauthorized System Modifications Detected (303 events)</div>
+            <div class="finding-meta">
+                Module: analyze_security_events | 
+                Severity: CRITICAL | 
+                Confidence: HIGH |
+                Type: security
+            </div>
+            <div class="finding-description">System integrity violations detected. This may indicate disabled security features (SIP), unauthorized kernel extensions, or rootkit-like modifications.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Detected JAILBREAK IOC: ['0']</div>
+            <div class="finding-meta">
+                Module: scan_iocs | 
+                Severity: CRITICAL | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Found known spyware indicator of type 'jailbreak'. IOCs: 0. This matches known Pegasus/NSO/Predator/LightSpy infrastructure.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Detected JAILBREAK IOC: ['0']</div>
+            <div class="finding-meta">
+                Module: scan_iocs | 
+                Severity: CRITICAL | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Found known spyware indicator of type 'jailbreak'. IOCs: 0. This matches known Pegasus/NSO/Predator/LightSpy infrastructure.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Detected JAILBREAK IOC: ['0']</div>
+            <div class="finding-meta">
+                Module: scan_iocs | 
+                Severity: CRITICAL | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Found known spyware indicator of type 'jailbreak'. IOCs: 0. This matches known Pegasus/NSO/Predator/LightSpy infrastructure.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Detected JAILBREAK IOC: ['0']</div>
+            <div class="finding-meta">
+                Module: scan_iocs | 
+                Severity: CRITICAL | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Found known spyware indicator of type 'jailbreak'. IOCs: 0. This matches known Pegasus/NSO/Predator/LightSpy infrastructure.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Detected JAILBREAK IOC: ['0']</div>
+            <div class="finding-meta">
+                Module: scan_iocs | 
+                Severity: CRITICAL | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Found known spyware indicator of type 'jailbreak'. IOCs: 0. This matches known Pegasus/NSO/Predator/LightSpy infrastructure.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Detected JAILBREAK IOC: ['0']</div>
+            <div class="finding-meta">
+                Module: scan_iocs | 
+                Severity: CRITICAL | 
+                Confidence: MEDIUM |
+                Type: security
+            </div>
+            <div class="finding-description">Found known spyware indicator of type 'jailbreak'. IOCs: 0. This matches known Pegasus/NSO/Predator/LightSpy infrastructure.</div>
+        </div>
+        <p><em>... and 226 more findings in this category</em></p>
+        <h3>PROCESS (5 findings)</h3>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">VoIP/CallKit/FaceTime-related monitoring activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: LOW |
+                Type: process
+            </div>
+            <div class="finding-description">Logs reference VoIP frameworks or third-party messaging apps; may indicate monitoring hooks.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">VoIP/CallKit/FaceTime-related monitoring activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: LOW |
+                Type: process
+            </div>
+            <div class="finding-description">Logs reference VoIP frameworks or third-party messaging apps; may indicate monitoring hooks.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">VoIP/CallKit/FaceTime-related monitoring activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: LOW |
+                Type: process
+            </div>
+            <div class="finding-description">Logs reference VoIP frameworks or third-party messaging apps; may indicate monitoring hooks.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">VoIP/CallKit/FaceTime-related monitoring activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: LOW |
+                Type: process
+            </div>
+            <div class="finding-description">Logs reference VoIP frameworks or third-party messaging apps; may indicate monitoring hooks.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">VoIP/CallKit/FaceTime-related monitoring activity</div>
+            <div class="finding-meta">
+                Module: analyze_comms | 
+                Severity: MEDIUM | 
+                Confidence: LOW |
+                Type: process
+            </div>
+            <div class="finding-description">Logs reference VoIP frameworks or third-party messaging apps; may indicate monitoring hooks.</div>
+        </div>
+        <h3>CRASH (3 findings)</h3>
+
+        <div class="finding severity-HIGH">
+            <div class="finding-title">Repeated crashes in unknown (503 times)</div>
+            <div class="finding-meta">
+                Module: analyze_crashes | 
+                Severity: HIGH | 
+                Confidence: HIGH |
+                Type: crash
+            </div>
+            <div class="finding-description">Process unknown crashed 503 times. Repeated crashes in system daemons may indicate exploitation attempts or successful compromises.</div>
+        </div>
+
+        <div class="finding severity-CRITICAL">
+            <div class="finding-title">Kernel panic detected (1 occurrences)</div>
+            <div class="finding-meta">
+                Module: analyze_crashes | 
+                Severity: CRITICAL | 
+                Confidence: HIGH |
+                Type: crash
+            </div>
+            <div class="finding-description">Kernel panics indicate severe system instability or potential kernel-level exploits. This is a critical indicator.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">High crash rates detected in 1 processes</div>
+            <div class="finding-meta">
+                Module: analyze_crashes | 
+                Severity: MEDIUM | 
+                Confidence: LOW |
+                Type: crash
+            </div>
+            <div class="finding-description">Some processes have unusually high crash rates. This may indicate instability or exploitation attempts.</div>
+        </div>
+        <h3>LOCATION (2 findings)</h3>
+
+        <div class="finding severity-HIGH">
+            <div class="finding-title">Excessive GPS usage by </div>
+            <div class="finding-meta">
+                Module: analyze_location | 
+                Severity: HIGH | 
+                Confidence: MEDIUM |
+                Type: location
+            </div>
+            <div class="finding-description">App '' accessed GPS 11724 times, significantly above normal thresholds.</div>
+        </div>
+
+        <div class="finding severity-MEDIUM">
+            <div class="finding-title">Geofencing configuration by </div>
+            <div class="finding-meta">
+                Module: analyze_location | 
+                Severity: MEDIUM | 
+                Confidence: MEDIUM |
+                Type: location
+            </div>
+            <div class="finding-description">App '' configured 328 geofencing regions. This enables location-triggered actions.</div>
+        </div>
+        <h3>SENSOR (1 findings)</h3>
+
+        <div class="finding severity-HIGH">
+            <div class="finding-title">Excessive sensor access by </div>
+            <div class="finding-meta">
+                Module: analyze_location | 
+                Severity: HIGH | 
+                Confidence: MEDIUM |
+                Type: sensor
+            </div>
+            <div class="finding-description">App '' accessed motion sensors 3527 times. Sensors: compass, proximity, motion, gyroscope.</div>
+        </div>
+        <h3>NETWORK (1 findings)</h3>
+
+        <div class="finding severity-LOW">
+            <div class="finding-title">Suspicious Network Extension: Unknown</div>
+            <div class="finding-meta">
+                Module: analyze_network | 
+                Severity: LOW | 
+                Confidence: LOW |
+                Type: network
+            </div>
+            <div class="finding-description">Detected network extension with suspicious characteristics. Identifier: . Type: unknown. This may indicate unauthorized network monitoring or data interception.</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Generated by iPhone Spyware Forensic Analysis Suite</p>
+        <p>Report generated: 2025-12-28 05:00:31 UTC</p>
+    </div>
+</body>
+</html>

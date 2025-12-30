@@ -132,8 +132,17 @@ class CrashLogsParser(BaseParserInterface):
         result = {}
         # next section is json structure
         if lines[0].startswith('{') and lines[len(lines) - 1].strip().endswith('}'):
-            result = json.loads('\n'.join(lines))
-            return result
+            joined = '\n'.join(lines)
+            try:
+                result = json.loads(joined)
+                return result
+            except json.JSONDecodeError:
+                try:
+                    decoder = json.JSONDecoder()
+                    result, _ = decoder.raw_decode(joined.lstrip())
+                    return result
+                except json.JSONDecodeError:
+                    return {'raw': joined}
 
         # next section is plist structure
         if lines[0].startswith('<?xml') and lines[len(lines) - 1].strip().endswith('</plist>'):
